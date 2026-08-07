@@ -255,6 +255,14 @@
       margin: 0 auto;
       padding: 34px 24px 72px;
     }
+    .page.is-readonly {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .page.is-readonly .sidebar,
+    .page.is-readonly #workspace-section,
+    .page.is-readonly #records-section {
+      display: none;
+    }
     .sidebar { align-self: start; position: sticky; top: 102px; }
     .side-heading { margin: 0 0 10px; color: #94a3b8; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
     .stage-nav { display: grid; gap: 5px; }
@@ -537,7 +545,7 @@
   </section>
 
   <div id="app-view" class="page" hidden>
-    <aside class="sidebar" aria-label="学习阶段筛选">
+    <aside id="sidebar" class="sidebar" aria-label="学习阶段筛选">
       <div class="summary-panel panel">
         <span id="record-count" class="summary-number">0</span>
         <span class="summary-label">条学习记录</span>
@@ -575,7 +583,7 @@
         <div class="roadmap"><ol id="roadmap-list" class="roadmap-list"></ol></div>
       </section>
 
-      <section class="section workspace-grid" aria-label="学习记录录入与 AI 提示词">
+      <section id="workspace-section" class="section workspace-grid" aria-label="学习记录录入与 AI 提示词">
         <form id="record-form" class="panel">
           <h2>新增学习记录</h2>
           <p>把你整理好的 MD 粘进来，再补充结构化 JSON/YAML。之后 AI 可以按同一结构持续进化。</p>
@@ -617,7 +625,7 @@
         </aside>
       </section>
 
-      <section class="section" aria-labelledby="records-title">
+      <section id="records-section" class="section" aria-labelledby="records-title">
         <div class="section-header">
           <div><h2 id="records-title" class="section-title">学习记录</h2><p class="section-description">默认按时间倒序，只显示当前账号的记录。</p></div>
           <button id="export-button" class="secondary-button" type="button"><i data-lucide="download" aria-hidden="true"></i>导出 JSON</button>
@@ -638,6 +646,7 @@
   <script>
     const state = {
       user: null,
+      canEditRecords: false,
       stages: [],
       resources: [],
       records: [],
@@ -693,11 +702,16 @@
 
     function setAuthenticated(user) {
       state.user = user;
+      state.canEditRecords = Boolean(user?.canEditRecords ?? user?.username === 'yanglei');
       $('#auth-view').hidden = Boolean(user);
       $('#app-view').hidden = !user;
       $('#logout-button').hidden = !user;
       $('#user-pill').hidden = !user;
-      if (user) $('#user-name').textContent = user.displayName || user.username;
+      $('#app-view').classList.toggle('is-readonly', Boolean(user && !state.canEditRecords));
+      $('#sidebar').hidden = Boolean(user && !state.canEditRecords);
+      $('#workspace-section').hidden = Boolean(user && !state.canEditRecords);
+      $('#records-section').hidden = Boolean(user && !state.canEditRecords);
+      if (user) $('#user-name').textContent = state.canEditRecords ? (user.displayName || user.username) : `${user.displayName || user.username}（游客）`;
       refreshIcons();
     }
 
@@ -723,6 +737,10 @@
     }
 
     function renderRecords() {
+      if (!state.canEditRecords) {
+        $('#record-list').innerHTML = '';
+        return;
+      }
       const records = visibleRecords();
       $('#record-count').textContent = state.records.length;
       $('#record-list').innerHTML = records.length ? records.map(record => {
@@ -754,7 +772,9 @@
       const session = await api('/api/session');
       state.stages = session.stages || [];
       setAuthenticated(session.user);
-      const [resources, records] = await Promise.all([api('/api/resources'), api('/api/records')]);
+      const resourcesPromise = api('/api/resources');
+      const recordsPromise = state.canEditRecords ? api('/api/records') : Promise.resolve({ records: [] });
+      const [resources, records] = await Promise.all([resourcesPromise, recordsPromise]);
       state.resources = resources.resources || [];
       state.records = records.records || [];
       renderStages();

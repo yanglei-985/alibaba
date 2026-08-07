@@ -15,6 +15,8 @@ const STAGES = [
   { id: 'ai', label: 'AI 提效', question: '哪个重复动作值得先交给 Agent？' },
 ];
 
+const EDITABLE_USERNAME = 'yanglei';
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -44,6 +46,7 @@ async function handleApi(request, env, url) {
 
     const auth = await authenticate(request, env);
     if (!auth.user) return problem(401, 'unauthorized', '请先登录。');
+    const canEditRecords = canEditContent(auth.user);
 
     if (request.method === 'POST' && url.pathname === '/api/logout') {
       await env.DB.prepare('DELETE FROM sessions WHERE id = ?').bind(auth.sessionId).run();
@@ -62,6 +65,7 @@ async function handleApi(request, env, url) {
     }
 
     if (request.method === 'GET' && url.pathname === '/api/records') {
+      if (!canEditRecords) return problem(403, 'forbidden', '游客账号仅可查看资料。');
       const stage = url.searchParams.get('stage');
       const sql = stage
         ? 'SELECT * FROM learning_records WHERE user_id = ? AND stage = ? ORDER BY created_at DESC LIMIT 100'
@@ -72,10 +76,12 @@ async function handleApi(request, env, url) {
     }
 
     if (request.method === 'POST' && url.pathname === '/api/records') {
+      if (!canEditRecords) return problem(403, 'forbidden', '游客账号仅可查看资料。');
       return createRecord(request, env, auth.user);
     }
 
     if (request.method === 'GET' && url.pathname === '/api/export') {
+      if (!canEditRecords) return problem(403, 'forbidden', '游客账号仅可查看资料。');
       const result = await env.DB.prepare(
         'SELECT * FROM learning_records WHERE user_id = ? ORDER BY created_at DESC'
       ).bind(auth.user.id).all();
@@ -273,12 +279,17 @@ function normalizeUsername(value) {
   return /^[a-z0-9._-]{3,40}$/.test(username) ? username : '';
 }
 
+function canEditContent(user) {
+  return String(user?.username || '') === EDITABLE_USERNAME;
+}
+
 function publicUser(user) {
   return {
     id: user.id,
     username: user.username,
     displayName: user.display_name,
     role: user.role,
+    canEditRecords: canEditContent(user),
   };
 }
 
