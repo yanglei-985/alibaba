@@ -1,0 +1,16 @@
+{
+  "name": "alibaba-learning-records",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:migrate:local": "wrangler d1 migrations apply alibaba-learning-records --local",
+    "db:migrate:remote": "wrangler d1 migrations apply alibaba-learning-records --remote",
+    "db:check": "wrangler d1 execute alibaba-learning-records --local --command \"SELECT name FROM sqlite_master WHERE type='table' ORDER BY name\""
+  },
+  "devDependencies": {
+    "wrangler": "^4.119.0"
+  }
+}
