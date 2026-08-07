@@ -1,0 +1,6 @@
+interface:
+  display_name: "外贸实战指导"
+  short_description: "基于官方资料制定外贸学习、运营与复盘行动方案"
+  default_prompt: "使用 $foreign-trade-guide，根据我的业务阶段制定下一步外贸学习和运营计划。"
+policy:
+  allow_implicit_invocation: true
