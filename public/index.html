@@ -1,13 +1,13 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="阿里国际站外贸学习记录工作台：登录后沉淀 MD 笔记、JSON/YAML 结构化复盘和 AI 行动建议。">
-  <title>出海起步 | 外贸学习记录工作台</title>
-  <link rel="preconnect" href="https://unpkg.com">
-  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
-  <style>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="阿里国际站外贸学习记录工作台：登录后沉淀 MD 笔记、JSON/YAML 结构化复盘和 AI 行动建议。">
+  <title>出海起步 | 外贸学习记录工作台</title>
+  <link rel="preconnect" href="https://unpkg.com">
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <style>
     :root {
       --ink: #0b1220;
       --muted: #64748b;
@@ -28,10 +28,10 @@
       --radius: 18px;
       --radius-sm: 12px;
     }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
       margin: 0;
       min-width: 320px;
       color: var(--ink);
@@ -41,39 +41,39 @@
         linear-gradient(180deg, #fff 0%, #f9fbff 44%, var(--canvas) 100%);
       font: 15px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
     }
-    button, input, textarea, select { font: inherit; }
-    button, a { -webkit-tap-highlight-color: transparent; }
-    a { color: inherit; }
-    [hidden] { display: none !important; }
-
-    .app-header {
-      position: sticky;
+    button, input, textarea, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; }
+    [hidden] { display: none !important; }
+
+    .app-header {
+      position: sticky;
       top: 0;
       z-index: 5;
       border-bottom: 1px solid var(--line);
       background: rgba(255, 255, 255, .82);
       backdrop-filter: blur(18px);
     }
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      max-width: 1440px;
-      min-height: 72px;
-      margin: 0 auto;
-      padding: 0 28px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: max-content;
-      text-decoration: none;
-    }
-    .brand-mark {
-      display: grid;
-      place-items: center;
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      max-width: 1440px;
+      min-height: 72px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: max-content;
+      text-decoration: none;
+    }
+    .brand-mark {
+      display: grid;
+      place-items: center;
       width: 36px;
       height: 36px;
       color: #fff;
@@ -81,13 +81,13 @@
       border-radius: 11px;
       box-shadow: 0 10px 20px rgba(11, 107, 255, .18);
     }
-    .brand-title { display: block; font-size: 16px; font-weight: 750; line-height: 1.25; }
-    .brand-subtitle { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; }
-    .header-actions { display: flex; align-items: center; gap: 10px; }
-    .user-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
+    .brand-title { display: block; font-size: 16px; font-weight: 750; line-height: 1.25; }
+    .brand-subtitle { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
       padding: 7px 10px;
       color: var(--green-dark);
       background: var(--green-pale);
@@ -95,9 +95,9 @@
       border-radius: 999px;
       font-size: 13px;
       font-weight: 650;
-    }
-    .text-button, .primary-button, .secondary-button, .icon-button {
-      display: inline-flex;
+    }
+    .text-button, .primary-button, .secondary-button, .icon-button {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 7px;
@@ -105,33 +105,33 @@
       cursor: pointer;
       transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
     }
-    .text-button {
-      min-height: 36px;
+    .text-button {
+      min-height: 36px;
       padding: 7px 10px;
       color: #526159;
       background: transparent;
       border: 1px solid var(--line);
-    }
-    .primary-button {
-      min-height: 40px;
-      padding: 8px 13px;
+    }
+    .primary-button {
+      min-height: 40px;
+      padding: 8px 13px;
       color: #fff;
       background: linear-gradient(180deg, #1677ff 0%, var(--green) 100%);
       border: 1px solid var(--green);
       font-weight: 750;
       box-shadow: 0 10px 22px rgba(11, 107, 255, .18);
     }
-    .secondary-button {
-      min-height: 40px;
+    .secondary-button {
+      min-height: 40px;
       padding: 8px 13px;
       color: var(--green-dark);
       background: var(--green-pale);
       border: 1px solid #d5e4ff;
       font-weight: 700;
-    }
-    .icon-button {
-      width: 34px;
-      height: 34px;
+    }
+    .icon-button {
+      width: 34px;
+      height: 34px;
       color: var(--muted);
       background: #fff;
       border: 1px solid var(--line);
@@ -149,10 +149,10 @@
       margin: 0 auto;
       padding: 76px 28px 88px;
     }
-    .auth-copy {
-      padding: 12px 0 20px;
-    }
-    .eyebrow {
+    .auth-copy {
+      padding: 12px 0 20px;
+    }
+    .eyebrow {
       margin: 0 0 8px;
       color: var(--green-dark);
       font-size: 12px;
@@ -188,8 +188,8 @@
       border-radius: var(--radius-sm);
       box-shadow: 0 8px 24px rgba(15, 23, 42, .04);
     }
-    .auth-point svg { flex: 0 0 auto; width: 18px; margin-top: 4px; color: var(--green); }
-    .auth-panel, .panel, .roadmap, .record-card, .resource-card {
+    .auth-point svg { flex: 0 0 auto; width: 18px; margin-top: 4px; color: var(--green); }
+    .auth-panel, .panel, .roadmap, .record-card, .resource-card {
       background: var(--paper);
       border: 1px solid var(--line);
       border-radius: var(--radius);
@@ -212,8 +212,8 @@
       background: linear-gradient(90deg, #0b6bff, #93c5fd, #dbeafe);
     }
     .auth-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 18px; }
-    .auth-tab {
-      min-height: 38px;
+    .auth-tab {
+      min-height: 38px;
       color: var(--muted);
       background: #f8fafc;
       border: 1px solid var(--line);
@@ -222,31 +222,31 @@
       font-weight: 700;
     }
     .auth-tab[aria-selected="true"] { color: var(--green-dark); background: var(--green-pale); border-color: #d5e4ff; }
-    .form-grid { display: grid; gap: 12px; }
-    label span { display: block; margin-bottom: 5px; color: #405047; font-size: 13px; font-weight: 700; }
-    input, textarea, select {
-      width: 100%;
+    .form-grid { display: grid; gap: 12px; }
+    label span { display: block; margin-bottom: 5px; color: #405047; font-size: 13px; font-weight: 700; }
+    input, textarea, select {
+      width: 100%;
       color: var(--ink);
       background: #fff;
       border: 1px solid var(--line);
       border-radius: var(--radius-sm);
       outline: none;
     }
-    input, select { height: 42px; padding: 0 11px; }
-    textarea {
-      min-height: 130px;
-      padding: 10px 11px;
-      resize: vertical;
-      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-      font-size: 13px;
-      line-height: 1.6;
-    }
+    input, select { height: 42px; padding: 0 11px; }
+    textarea {
+      min-height: 130px;
+      padding: 10px 11px;
+      resize: vertical;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      font-size: 13px;
+      line-height: 1.6;
+    }
     input:focus, textarea:focus, select:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(11, 107, 255, .13); }
-    .hint { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
-    .message { margin-top: 12px; padding: 10px 11px; border-radius: 5px; font-size: 13px; }
-    .message.is-error { color: var(--red); background: var(--red-pale); }
-    .message.is-ok { color: var(--green-dark); background: var(--green-pale); }
-
+    .hint { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
+    .message { margin-top: 12px; padding: 10px 11px; border-radius: 5px; font-size: 13px; }
+    .message.is-error { color: var(--red); background: var(--red-pale); }
+    .message.is-ok { color: var(--green-dark); background: var(--green-pale); }
+
     .page {
       display: grid;
       grid-template-columns: 250px minmax(0, 1fr);
@@ -289,12 +289,12 @@
       border-color: #d5e4ff;
       box-shadow: 0 8px 18px rgba(11, 107, 255, .08);
     }
-    .stage-count { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
-    .summary-panel { margin-bottom: 22px; padding: 15px; }
-    .summary-number { display: block; color: var(--green); font-size: 28px; font-weight: 800; line-height: 1.1; }
-    .summary-label { color: var(--muted); font-size: 12px; }
-
-    main { min-width: 0; }
+    .stage-count { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+    .summary-panel { margin-bottom: 22px; padding: 15px; }
+    .summary-number { display: block; color: var(--green); font-size: 28px; font-weight: 800; line-height: 1.1; }
+    .summary-label { color: var(--muted); font-size: 12px; }
+
+    main { min-width: 0; }
     .dashboard-top {
       display: grid;
       grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr);
@@ -334,31 +334,31 @@
     .mission h1 { max-width: 900px; font-size: clamp(38px, 5vw, 58px); line-height: .98; letter-spacing: -.04em; }
     .mission .eyebrow { color: var(--green-dark); }
     .mission .lead { max-width: 760px; color: var(--muted); }
-    .hero-chips {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 24px;
-    }
-    .hero-chip {
-      display: inline-flex;
-      align-items: center;
-      min-height: 34px;
-      padding: 0 12px;
-      color: var(--muted);
-      background: #fff;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    .hero-chip.is-active {
-      color: var(--green-dark);
-      background: var(--green-pale);
-      border-color: #d5e3ff;
-    }
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 24px;
+    }
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 0 12px;
+      color: var(--muted);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .hero-chip.is-active {
+      color: var(--green-dark);
+      background: var(--green-pale);
+      border-color: #d5e3ff;
+    }
     .privacy-box {
       position: relative;
       overflow: hidden;
@@ -380,14 +380,14 @@
       border-radius: 50%;
       box-shadow: 0 0 0 22px rgba(11, 107, 255, .035);
     }
-    .privacy-box h2, .panel h2 { margin: 0; font-size: 18px; line-height: 1.3; }
-    .privacy-box p, .panel p { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
-
+    .privacy-box h2, .panel h2 { margin: 0; font-size: 18px; line-height: 1.3; }
+    .privacy-box p, .panel p { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+
     .section { margin-top: 42px; }
-    .section-header { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 14px; }
+    .section-header { display: flex; align-items: end; justify-content: space-between; gap: 18px; margin-bottom: 14px; }
     .section-title { margin: 0; font-size: 24px; line-height: 1.2; letter-spacing: -.02em; }
-    .section-description { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
-    .section-meta { color: var(--muted); font-size: 12px; white-space: nowrap; }
+    .section-description { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    .section-meta { color: var(--muted); font-size: 12px; white-space: nowrap; }
     .roadmap { padding: 24px; }
     .roadmap-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 0; margin: 0; list-style: none; }
     .roadmap-step {
@@ -401,32 +401,32 @@
       transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
     }
     .roadmap-step:hover { transform: translateY(-2px); border-color: #cfe0fb; box-shadow: var(--shadow-tight); }
-    .step-number { display: block; color: var(--green); font-size: 12px; font-weight: 800; }
-    .roadmap-step h3 { margin: 5px 0 6px; font-size: 13px; line-height: 1.35; }
-    .roadmap-step p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
-
+    .step-number { display: block; color: var(--green); font-size: 12px; font-weight: 800; }
+    .roadmap-step h3 { margin: 5px 0 6px; font-size: 13px; line-height: 1.35; }
+    .roadmap-step p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+
     .workspace-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(320px, .8fr); gap: 18px; align-items: start; }
     .workspace-grid > aside { position: sticky; top: 102px; }
     .panel { padding: 22px; }
-    .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .textarea-short { min-height: 86px; }
-    .textarea-tall { min-height: 220px; }
-    .form-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; }
-    .prompt-box {
-      margin-top: 12px;
-      padding: 12px;
-      max-height: 360px;
+    .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .textarea-short { min-height: 86px; }
+    .textarea-tall { min-height: 220px; }
+    .form-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; }
+    .prompt-box {
+      margin-top: 12px;
+      padding: 12px;
+      max-height: 360px;
       overflow: auto;
       color: #2c3832;
       background: linear-gradient(180deg, #fbfdff 0%, #f5f8fc 100%);
       border: 1px solid #e6ebf2;
       border-radius: var(--radius-sm);
-      white-space: pre-wrap;
-      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-      font-size: 12px;
-      line-height: 1.65;
-    }
-
+      white-space: pre-wrap;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
     .record-list, .resource-grid { display: grid; gap: 14px; }
     .resource-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .record-card, .resource-card {
@@ -434,25 +434,25 @@
       transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
     }
     .record-card:hover, .resource-card:hover { transform: translateY(-2px); border-color: #cfe0fb; box-shadow: var(--shadow-tight); }
-    .record-top, .resource-top { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
-    .stage-tag { padding: 3px 7px; color: #475569; background: #f3f6fa; border-radius: 4px; font-size: 11px; white-space: nowrap; }
-    .record-card h3, .resource-card h3 { margin: 10px 0 6px; font-size: 16px; line-height: 1.35; }
-    .record-card p, .resource-card p { margin: 0; color: var(--muted); font-size: 13px; }
-    .record-snippet {
-      margin-top: 10px;
-      padding: 10px;
-      color: #405047;
-      background: #f8fafc;
-      border: 1px solid #e6ebf2;
-      border-radius: 5px;
-      font-size: 12px;
-      white-space: pre-wrap;
-    }
-    .card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .open-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
+    .record-top, .resource-top { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+    .stage-tag { padding: 3px 7px; color: #475569; background: #f3f6fa; border-radius: 4px; font-size: 11px; white-space: nowrap; }
+    .record-card h3, .resource-card h3 { margin: 10px 0 6px; font-size: 16px; line-height: 1.35; }
+    .record-card p, .resource-card p { margin: 0; color: var(--muted); font-size: 13px; }
+    .record-snippet {
+      margin-top: 10px;
+      padding: 10px;
+      color: #405047;
+      background: #f8fafc;
+      border: 1px solid #e6ebf2;
+      border-radius: 5px;
+      font-size: 12px;
+      white-space: pre-wrap;
+    }
+    .card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .open-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       padding: 7px 9px;
       color: #fff;
       background: linear-gradient(180deg, #1677ff 0%, var(--green) 100%);
@@ -462,8 +462,8 @@
       text-decoration: none;
       box-shadow: 0 8px 18px rgba(11, 107, 255, .16);
     }
-    .empty-state { padding: 28px 14px; color: var(--muted); text-align: center; background: #fff; border: 1px dashed #d7deea; border-radius: var(--radius); }
-
+    .empty-state { padding: 28px 14px; color: var(--muted); text-align: center; background: #fff; border: 1px dashed #d7deea; border-radius: var(--radius); }
+
     @media (max-width: 1180px) {
       .page { grid-template-columns: 210px minmax(0, 1fr); gap: 22px; }
       .roadmap-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -473,16 +473,16 @@
       .workspace-grid > aside { position: static; }
       .mission, .privacy-box { min-height: 0; }
     }
-    @media (max-width: 760px) {
-      .header-inner { min-height: 64px; padding: 0 16px; }
-      .brand-subtitle, .user-pill { display: none; }
+    @media (max-width: 760px) {
+      .header-inner { min-height: 64px; padding: 0 16px; }
+      .brand-subtitle, .user-pill { display: none; }
       .auth-shell { display: block; min-height: auto; padding: 42px 16px 56px; }
       .auth-copy { padding: 0; }
       .auth-panel { margin-top: 22px; }
       .page { display: block; padding: 20px 16px 42px; }
-      .sidebar { position: static; margin-bottom: 18px; }
-      .stage-nav { display: flex; overflow-x: auto; gap: 6px; padding-bottom: 3px; scrollbar-width: thin; }
-      .stage-button { flex: 0 0 auto; width: auto; white-space: nowrap; }
+      .sidebar { position: static; margin-bottom: 18px; }
+      .stage-nav { display: flex; overflow-x: auto; gap: 6px; padding-bottom: 3px; scrollbar-width: thin; }
+      .stage-button { flex: 0 0 auto; width: auto; white-space: nowrap; }
       h1 { font-size: 38px; line-height: 1.02; }
       .mission { padding: 22px 18px; }
       .mission h1 { font-size: 34px; }
@@ -495,211 +495,211 @@
       .form-row { grid-template-columns: 1fr; }
       .resource-grid { grid-template-columns: 1fr; }
     }
-  </style>
-</head>
-<body>
-  <header class="app-header">
-    <div class="header-inner">
-      <a class="brand" href="#top" aria-label="回到首页">
-        <span class="brand-mark"><i data-lucide="compass" aria-hidden="true"></i></span>
-        <span><span class="brand-title">出海起步</span><span class="brand-subtitle">外贸学习记录工作台</span></span>
-      </a>
-      <div class="header-actions">
-        <span id="user-pill" class="user-pill" hidden><i data-lucide="lock-keyhole" aria-hidden="true"></i><span id="user-name"></span></span>
-        <button id="logout-button" class="text-button" type="button" hidden><i data-lucide="log-out" aria-hidden="true"></i>退出</button>
-      </div>
-    </div>
-  </header>
-
-  <section id="auth-view" class="auth-shell">
-    <div class="auth-copy">
-      <p class="eyebrow">PRIVATE LEARNING RECORDS</p>
-      <h1>把每次外贸学习，沉淀成可以复盘的经营记录。</h1>
-      <p class="lead">页面本身可以公开部署，但学习笔记、报价、客户、订单和未脱敏复盘只在登录后通过 D1 读取。</p>
-      <div class="auth-points">
-        <div class="auth-point"><i data-lucide="route" aria-hidden="true"></i><span>核心路径从全貌、产品、账号、商品、获客、成交、履约到 AI 提效，不让学习散掉。</span></div>
-        <div class="auth-point"><i data-lucide="database" aria-hidden="true"></i><span>每条 MD 笔记都能附带 JSON 和 YAML，方便后续 AI 分析、筛选和分享。</span></div>
-        <div class="auth-point"><i data-lucide="shield-check" aria-hidden="true"></i><span>默认私密，只有人工确认脱敏后，才进入可分享版本。</span></div>
-      </div>
-    </div>
-    <div class="auth-panel">
-      <div class="auth-tabs" role="tablist">
-        <button class="auth-tab" type="button" data-auth-tab="login" aria-selected="true">登录</button>
-        <button class="auth-tab" type="button" data-auth-tab="bootstrap" aria-selected="false">初始化账号</button>
-      </div>
-      <form id="login-form" class="form-grid">
-        <label><span>账号</span><input name="username" autocomplete="username" required></label>
-        <label><span>密码</span><input name="password" type="password" autocomplete="current-password" required></label>
-        <button class="primary-button" type="submit"><i data-lucide="log-in" aria-hidden="true"></i>登录工作台</button>
-      </form>
-      <form id="bootstrap-form" class="form-grid" hidden>
-        <label><span>初始化口令</span><input name="bootstrapToken" type="password" autocomplete="off" required></label>
-        <label><span>账号</span><input name="username" autocomplete="username" required></label>
-        <label><span>显示名</span><input name="displayName" autocomplete="name"></label>
-        <label><span>密码</span><input name="password" type="password" autocomplete="new-password" minlength="10" required></label>
-        <button class="primary-button" type="submit"><i data-lucide="user-plus" aria-hidden="true"></i>创建第一个管理员</button>
-        <p class="hint">只有 D1 里还没有用户时可以初始化；口令来自 Cloudflare secret。</p>
-      </form>
-      <div id="auth-message" class="message" hidden></div>
-    </div>
-  </section>
-
-  <div id="app-view" class="page" hidden>
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="回到首页">
+        <span class="brand-mark"><i data-lucide="compass" aria-hidden="true"></i></span>
+        <span><span class="brand-title">出海起步</span><span class="brand-subtitle">外贸学习记录工作台</span></span>
+      </a>
+      <div class="header-actions">
+        <span id="user-pill" class="user-pill" hidden><i data-lucide="lock-keyhole" aria-hidden="true"></i><span id="user-name"></span></span>
+        <button id="logout-button" class="text-button" type="button" hidden><i data-lucide="log-out" aria-hidden="true"></i>退出</button>
+      </div>
+    </div>
+  </header>
+
+  <section id="auth-view" class="auth-shell">
+    <div class="auth-copy">
+      <p class="eyebrow">PRIVATE LEARNING RECORDS</p>
+      <h1>把每次外贸学习，沉淀成可以复盘的经营记录。</h1>
+      <p class="lead">页面本身可以公开部署，但学习笔记、报价、客户、订单和未脱敏复盘只在登录后通过 D1 读取。</p>
+      <div class="auth-points">
+        <div class="auth-point"><i data-lucide="route" aria-hidden="true"></i><span>核心路径从全貌、产品、账号、商品、获客、成交、履约到 AI 提效，不让学习散掉。</span></div>
+        <div class="auth-point"><i data-lucide="database" aria-hidden="true"></i><span>每条 MD 笔记都能附带 JSON 和 YAML，方便后续 AI 分析、筛选和分享。</span></div>
+        <div class="auth-point"><i data-lucide="shield-check" aria-hidden="true"></i><span>默认私密，只有人工确认脱敏后，才进入可分享版本。</span></div>
+      </div>
+    </div>
+    <div class="auth-panel">
+      <div class="auth-tabs" role="tablist">
+        <button class="auth-tab" type="button" data-auth-tab="login" aria-selected="true">登录</button>
+        <button class="auth-tab" type="button" data-auth-tab="bootstrap" aria-selected="false">初始化账号</button>
+      </div>
+      <form id="login-form" class="form-grid">
+        <label><span>账号</span><input name="username" autocomplete="username" required></label>
+        <label><span>密码</span><input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="primary-button" type="submit"><i data-lucide="log-in" aria-hidden="true"></i>登录工作台</button>
+      </form>
+      <form id="bootstrap-form" class="form-grid" hidden>
+        <label><span>初始化口令</span><input name="bootstrapToken" type="password" autocomplete="off" required></label>
+        <label><span>账号</span><input name="username" autocomplete="username" required></label>
+        <label><span>显示名</span><input name="displayName" autocomplete="name"></label>
+        <label><span>密码</span><input name="password" type="password" autocomplete="new-password" minlength="10" required></label>
+        <button class="primary-button" type="submit"><i data-lucide="user-plus" aria-hidden="true"></i>创建第一个管理员</button>
+        <p class="hint">只有 D1 里还没有用户时可以初始化；口令来自 Cloudflare secret。</p>
+      </form>
+      <div id="auth-message" class="message" hidden></div>
+    </div>
+  </section>
+
+  <div id="app-view" class="page" hidden>
     <aside id="sidebar" class="sidebar" aria-label="学习阶段筛选">
-      <div class="summary-panel panel">
-        <span id="record-count" class="summary-number">0</span>
-        <span class="summary-label">条学习记录</span>
-        <p class="hint">每条记录默认私密，脱敏后再分享。</p>
-      </div>
-      <p class="side-heading">核心路径</p>
-      <nav id="stage-nav" class="stage-nav" aria-label="按阶段筛选"></nav>
-    </aside>
-
-    <main id="top">
-      <div class="dashboard-top">
-        <section class="mission">
-          <p class="eyebrow">ALI INTERNATIONAL TRADE LOOP</p>
-          <h1>先把产品变成可成交订单，再把过程变成可复用知识。</h1>
-          <p class="lead">学习不是收藏资料，而是持续形成证据、判断、行动和复盘。这里会把 MD 原文、JSON/YAML 结构和 AI 回流叙述放在同一条记录里。</p>
-          <div class="hero-chips" aria-label="核心路径标签">
-            <span class="hero-chip is-active">看全貌</span>
-            <span class="hero-chip">准备入场</span>
-            <span class="hero-chip">获客与数据</span>
-            <span class="hero-chip">转化成交</span>
-            <span class="hero-chip">AI 提效</span>
-          </div>
-        </section>
-        <section class="privacy-box panel">
-          <h2>隐私边界</h2>
-          <p>公网只看到登录页和空工作台脚本；学习记录通过登录态访问 D1。分享前先把客户、报价、订单、账号和供应链细节脱敏。</p>
-        </section>
-      </div>
-
-      <section class="section" aria-labelledby="roadmap-title">
-        <div class="section-header">
-          <div><h2 id="roadmap-title" class="section-title">外贸核心路径</h2><p class="section-description">按经营顺序复盘，避免只看课程不落动作。</p></div>
-          <span class="section-meta">9 个阶段</span>
-        </div>
-        <div class="roadmap"><ol id="roadmap-list" class="roadmap-list"></ol></div>
-      </section>
-
+      <div class="summary-panel panel">
+        <span id="record-count" class="summary-number">0</span>
+        <span class="summary-label">条学习记录</span>
+        <p class="hint">每条记录默认私密，脱敏后再分享。</p>
+      </div>
+      <p class="side-heading">核心路径</p>
+      <nav id="stage-nav" class="stage-nav" aria-label="按阶段筛选"></nav>
+    </aside>
+
+    <main id="top">
+      <div class="dashboard-top">
+        <section class="mission">
+          <p class="eyebrow">ALI INTERNATIONAL TRADE LOOP</p>
+          <h1>先把产品变成可成交订单，再把过程变成可复用知识。</h1>
+          <p class="lead">学习不是收藏资料，而是持续形成证据、判断、行动和复盘。这里会把 MD 原文、JSON/YAML 结构和 AI 回流叙述放在同一条记录里。</p>
+          <div class="hero-chips" aria-label="核心路径标签">
+            <span class="hero-chip is-active">看全貌</span>
+            <span class="hero-chip">准备入场</span>
+            <span class="hero-chip">获客与数据</span>
+            <span class="hero-chip">转化成交</span>
+            <span class="hero-chip">AI 提效</span>
+          </div>
+        </section>
+        <section class="privacy-box panel">
+          <h2>隐私边界</h2>
+          <p>公网只看到登录页和空工作台脚本；学习记录通过登录态访问 D1。分享前先把客户、报价、订单、账号和供应链细节脱敏。</p>
+        </section>
+      </div>
+
+      <section class="section" aria-labelledby="roadmap-title">
+        <div class="section-header">
+          <div><h2 id="roadmap-title" class="section-title">外贸核心路径</h2><p class="section-description">按经营顺序复盘，避免只看课程不落动作。</p></div>
+          <span class="section-meta">9 个阶段</span>
+        </div>
+        <div class="roadmap"><ol id="roadmap-list" class="roadmap-list"></ol></div>
+      </section>
+
       <section id="workspace-section" class="section workspace-grid" aria-label="学习记录录入与 AI 提示词">
-        <form id="record-form" class="panel">
-          <h2>新增学习记录</h2>
-          <p>把你整理好的 MD 粘进来，再补充结构化 JSON/YAML。之后 AI 可以按同一结构持续进化。</p>
-          <div class="form-row" style="margin-top:14px">
-            <label><span>资料/课程标题</span><input name="sourceTitle" required placeholder="例如：数据参谋系列课第一讲"></label>
-            <label><span>来源链接</span><input name="sourceUrl" type="url" placeholder="https://"></label>
-          </div>
-          <div class="form-row">
-            <label><span>阶段</span><select name="stage" id="record-stage"></select></label>
-            <label><span>分享状态</span><select name="shareStatus"><option value="private">private 私密</option><option value="sanitized">sanitized 已脱敏</option><option value="published">published 可公开</option></select></label>
-          </div>
-          <label><span>原始 MD 学习笔记</span><textarea class="textarea-tall" name="rawMarkdown" required placeholder="# 今天学到什么&#10;&#10;- 资料事实：&#10;- 我的判断：&#10;- 下一步动作："></textarea></label>
-          <div class="form-row">
-            <label><span>JSON 结构</span><textarea class="textarea-short" name="jsonPayload" placeholder='{"problem":"","evidence":[],"actions":[]}'></textarea></label>
-            <label><span>YAML 结构</span><textarea class="textarea-short" name="yamlPayload" placeholder="stage: acquisition&#10;next_review: weekly"></textarea></label>
-          </div>
-          <label><span>麦肯锡式 brief JSON</span><textarea class="textarea-short" name="mckinseyBriefJson" placeholder='{"situation":"","complication":"","key_question":"","recommendation":""}'></textarea></label>
-          <label><span>跨领域优势 JSON</span><textarea class="textarea-short" name="domainAdvantagesJson" placeholder='{"trade":[],"platform":[],"conversion":[],"ai_agent":[],"compliance":[],"sharing":[]}'></textarea></label>
-          <label><span>AI 回流叙述</span><textarea name="aiGuidanceMd" placeholder="AI 根据本条记录生成的下一步行动、风险和复盘问题。"></textarea></label>
-          <div class="form-row">
-            <label><span>复盘 Markdown</span><textarea class="textarea-short" name="reflectionMd" placeholder="执行后发生了什么？数据怎么变了？"></textarea></label>
-            <label><span>Prompt 版本</span><input name="promptVersion" placeholder="foreign-trade-record-v1"></label>
-          </div>
-          <div class="form-actions">
-            <button class="primary-button" type="submit"><i data-lucide="save" aria-hidden="true"></i>保存到 D1</button>
-            <button id="fill-example" class="secondary-button" type="button"><i data-lucide="wand-sparkles" aria-hidden="true"></i>填入示例结构</button>
-          </div>
-          <div id="record-message" class="message" hidden></div>
-        </form>
-
-        <aside class="panel">
-          <h2>AI 整理提示词</h2>
-          <p>把 MD 给 AI 时使用这个模板，后续通过 GEPA 记录评分和失败案例，逐步优化提示词。</p>
-          <div id="prompt-template" class="prompt-box"></div>
-          <div class="form-actions">
-            <button id="copy-prompt" class="secondary-button" type="button"><i data-lucide="copy" aria-hidden="true"></i>复制提示词</button>
-            <a class="open-link" href="https://agenthub.accio-ai.com/search?q=&sort=newest&page=0&starredOnly=false&type=AGENT" target="_blank" rel="noreferrer">打开 Accio AgentHub <i data-lucide="external-link" aria-hidden="true"></i></a>
-          </div>
-        </aside>
-      </section>
-
+        <form id="record-form" class="panel">
+          <h2>新增学习记录</h2>
+          <p>把你整理好的 MD 粘进来，再补充结构化 JSON/YAML。之后 AI 可以按同一结构持续进化。</p>
+          <div class="form-row" style="margin-top:14px">
+            <label><span>资料/课程标题</span><input name="sourceTitle" required placeholder="例如：数据参谋系列课第一讲"></label>
+            <label><span>来源链接</span><input name="sourceUrl" type="url" placeholder="https://"></label>
+          </div>
+          <div class="form-row">
+            <label><span>阶段</span><select name="stage" id="record-stage"></select></label>
+            <label><span>分享状态</span><select name="shareStatus"><option value="private">private 私密</option><option value="sanitized">sanitized 已脱敏</option><option value="published">published 可公开</option></select></label>
+          </div>
+          <label><span>原始 MD 学习笔记</span><textarea class="textarea-tall" name="rawMarkdown" required placeholder="# 今天学到什么&#10;&#10;- 资料事实：&#10;- 我的判断：&#10;- 下一步动作："></textarea></label>
+          <div class="form-row">
+            <label><span>JSON 结构</span><textarea class="textarea-short" name="jsonPayload" placeholder='{"problem":"","evidence":[],"actions":[]}'></textarea></label>
+            <label><span>YAML 结构</span><textarea class="textarea-short" name="yamlPayload" placeholder="stage: acquisition&#10;next_review: weekly"></textarea></label>
+          </div>
+          <label><span>麦肯锡式 brief JSON</span><textarea class="textarea-short" name="mckinseyBriefJson" placeholder='{"situation":"","complication":"","key_question":"","recommendation":""}'></textarea></label>
+          <label><span>跨领域优势 JSON</span><textarea class="textarea-short" name="domainAdvantagesJson" placeholder='{"trade":[],"platform":[],"conversion":[],"ai_agent":[],"compliance":[],"sharing":[]}'></textarea></label>
+          <label><span>AI 回流叙述</span><textarea name="aiGuidanceMd" placeholder="AI 根据本条记录生成的下一步行动、风险和复盘问题。"></textarea></label>
+          <div class="form-row">
+            <label><span>复盘 Markdown</span><textarea class="textarea-short" name="reflectionMd" placeholder="执行后发生了什么？数据怎么变了？"></textarea></label>
+            <label><span>Prompt 版本</span><input name="promptVersion" placeholder="foreign-trade-record-v1"></label>
+          </div>
+          <div class="form-actions">
+            <button class="primary-button" type="submit"><i data-lucide="save" aria-hidden="true"></i>保存到 D1</button>
+            <button id="fill-example" class="secondary-button" type="button"><i data-lucide="wand-sparkles" aria-hidden="true"></i>填入示例结构</button>
+          </div>
+          <div id="record-message" class="message" hidden></div>
+        </form>
+
+        <aside class="panel">
+          <h2>AI 整理提示词</h2>
+          <p>把 MD 给 AI 时使用这个模板，后续通过 GEPA 记录评分和失败案例，逐步优化提示词。</p>
+          <div id="prompt-template" class="prompt-box"></div>
+          <div class="form-actions">
+            <button id="copy-prompt" class="secondary-button" type="button"><i data-lucide="copy" aria-hidden="true"></i>复制提示词</button>
+            <a class="open-link" href="https://agenthub.accio-ai.com/search?q=&sort=newest&page=0&starredOnly=false&type=AGENT" target="_blank" rel="noreferrer">打开 Accio AgentHub <i data-lucide="external-link" aria-hidden="true"></i></a>
+          </div>
+        </aside>
+      </section>
+
       <section id="records-section" class="section" aria-labelledby="records-title">
-        <div class="section-header">
-          <div><h2 id="records-title" class="section-title">学习记录</h2><p class="section-description">默认按时间倒序，只显示当前账号的记录。</p></div>
-          <button id="export-button" class="secondary-button" type="button"><i data-lucide="download" aria-hidden="true"></i>导出 JSON</button>
-        </div>
-        <div id="record-list" class="record-list"></div>
-      </section>
-
-      <section class="section" aria-labelledby="resources-title">
-        <div class="section-header">
-          <div><h2 id="resources-title" class="section-title">官方资料库</h2><p class="section-description">资料入口来自 D1，后续可以继续追加和核验。</p></div>
-          <span id="resource-count" class="section-meta"></span>
-        </div>
-        <div id="resource-grid" class="resource-grid"></div>
-      </section>
-    </main>
-  </div>
-
-  <script>
+        <div class="section-header">
+          <div><h2 id="records-title" class="section-title">学习记录</h2><p class="section-description">默认按时间倒序，只显示当前账号的记录。</p></div>
+          <button id="export-button" class="secondary-button" type="button"><i data-lucide="download" aria-hidden="true"></i>导出 JSON</button>
+        </div>
+        <div id="record-list" class="record-list"></div>
+      </section>
+
+      <section class="section" aria-labelledby="resources-title">
+        <div class="section-header">
+          <div><h2 id="resources-title" class="section-title">官方资料库</h2><p class="section-description">资料入口来自 D1，后续可以继续追加和核验。</p></div>
+          <span id="resource-count" class="section-meta"></span>
+        </div>
+        <div id="resource-grid" class="resource-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
     const state = {
       user: null,
       canEditRecords: false,
       stages: [],
       resources: [],
       records: [],
-      activeStage: 'all',
-    };
-
-    const promptTemplate = `你是我的外贸学习记录整理助手。请把我提供的 Markdown 学习笔记，整理成一条可写入数据库的学习记录。
-
-要求：
-1. 严格按麦肯锡式过程输出：Situation、Complication、Key question、Issue tree、Hypothesis、Evidence、Finding、Action、Review。
-2. 区分三类内容：资料事实、我的判断、待核实问题。
-3. 每次最多给 3 个下一步动作，每个动作必须包含产出物和验收指标。
-4. 生成 JSON 文本，字段包括 problem、stage、evidence、findings、actions、risks、review_questions。
-5. 生成 YAML 文本，适合我手动继续编辑。
-6. 生成“回流叙述”，分别展开外贸经营、平台运营、转化成交、合规风控、AI Agent、内容分享的价值。
-7. 做脱敏提醒：客户名、报价、订单、账号、供应链细节默认不要公开。
-8. 最后给 prompt 自评：完整性、可执行性、脱敏质量、需要改进的提示词规则。`;
-
-    const $ = selector => document.querySelector(selector);
-    const $$ = selector => [...document.querySelectorAll(selector)];
-    const icon = (name, size = 15) => `<i data-lucide="${name}" width="${size}" height="${size}" aria-hidden="true"></i>`;
-
-    async function api(path, options = {}) {
-      const response = await fetch(path, {
-        ...options,
-        headers: {
-          'Content-Type': 'application/json; charset=utf-8',
-          ...(options.headers || {}),
-        },
-      });
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(data.error?.message || '请求失败');
-      return data;
-    }
-
-    function showMessage(target, text, type = 'ok') {
-      target.textContent = text;
-      target.className = `message is-${type}`;
-      target.hidden = false;
-    }
-
-    function refreshIcons() {
-      if (window.lucide) window.lucide.createIcons();
-    }
-
-    function setAuthTab(tab) {
-      $$('[data-auth-tab]').forEach(button => button.setAttribute('aria-selected', String(button.dataset.authTab === tab)));
-      $('#login-form').hidden = tab !== 'login';
-      $('#bootstrap-form').hidden = tab !== 'bootstrap';
-      $('#auth-message').hidden = true;
-      refreshIcons();
-    }
-
+      activeStage: 'all',
+    };
+
+    const promptTemplate = `你是我的外贸学习记录整理助手。请把我提供的 Markdown 学习笔记，整理成一条可写入数据库的学习记录。
+
+要求：
+1. 严格按麦肯锡式过程输出：Situation、Complication、Key question、Issue tree、Hypothesis、Evidence、Finding、Action、Review。
+2. 区分三类内容：资料事实、我的判断、待核实问题。
+3. 每次最多给 3 个下一步动作，每个动作必须包含产出物和验收指标。
+4. 生成 JSON 文本，字段包括 problem、stage、evidence、findings、actions、risks、review_questions。
+5. 生成 YAML 文本，适合我手动继续编辑。
+6. 生成“回流叙述”，分别展开外贸经营、平台运营、转化成交、合规风控、AI Agent、内容分享的价值。
+7. 做脱敏提醒：客户名、报价、订单、账号、供应链细节默认不要公开。
+8. 最后给 prompt 自评：完整性、可执行性、脱敏质量、需要改进的提示词规则。`;
+
+    const $ = selector => document.querySelector(selector);
+    const $$ = selector => [...document.querySelectorAll(selector)];
+    const icon = (name, size = 15) => `<i data-lucide="${name}" width="${size}" height="${size}" aria-hidden="true"></i>`;
+
+    async function api(path, options = {}) {
+      const response = await fetch(path, {
+        ...options,
+        headers: {
+          'Content-Type': 'application/json; charset=utf-8',
+          ...(options.headers || {}),
+        },
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error?.message || '请求失败');
+      return data;
+    }
+
+    function showMessage(target, text, type = 'ok') {
+      target.textContent = text;
+      target.className = `message is-${type}`;
+      target.hidden = false;
+    }
+
+    function refreshIcons() {
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function setAuthTab(tab) {
+      $$('[data-auth-tab]').forEach(button => button.setAttribute('aria-selected', String(button.dataset.authTab === tab)));
+      $('#login-form').hidden = tab !== 'login';
+      $('#bootstrap-form').hidden = tab !== 'bootstrap';
+      $('#auth-message').hidden = true;
+      refreshIcons();
+    }
+
     function setAuthenticated(user) {
       state.user = user;
       state.canEditRecords = Boolean(user?.canEditRecords ?? user?.username === 'yanglei');
@@ -714,28 +714,28 @@
       if (user) $('#user-name').textContent = state.canEditRecords ? (user.displayName || user.username) : `${user.displayName || user.username}（游客）`;
       refreshIcons();
     }
-
-    function renderStages() {
-      const stages = [{ id: 'all', label: '全部阶段', question: '查看所有记录' }, ...state.stages];
-      $('#stage-nav').innerHTML = stages.map(stage => {
-        const count = stage.id === 'all' ? state.records.length : state.records.filter(record => record.stage === stage.id).length;
-        return `<button class="stage-button" type="button" data-stage="${stage.id}" aria-current="${state.activeStage === stage.id}"><span>${stage.label}</span><span class="stage-count">${count}</span></button>`;
-      }).join('');
-      $('#record-stage').innerHTML = state.stages.map(stage => `<option value="${stage.id}">${stage.label}</option>`).join('');
-    }
-
-    function renderRoadmap() {
-      $('#roadmap-list').innerHTML = state.stages.map((stage, index) => `<li class="roadmap-step"><span class="step-number">${String(index + 1).padStart(2, '0')}</span><h3>${stage.label}</h3><p>${stage.question}</p></li>`).join('');
-    }
-
-    function stageLabel(stageId) {
-      return state.stages.find(stage => stage.id === stageId)?.label || stageId;
-    }
-
-    function visibleRecords() {
-      return state.activeStage === 'all' ? state.records : state.records.filter(record => record.stage === state.activeStage);
-    }
-
+
+    function renderStages() {
+      const stages = [{ id: 'all', label: '全部阶段', question: '查看所有记录' }, ...state.stages];
+      $('#stage-nav').innerHTML = stages.map(stage => {
+        const count = stage.id === 'all' ? state.records.length : state.records.filter(record => record.stage === stage.id).length;
+        return `<button class="stage-button" type="button" data-stage="${stage.id}" aria-current="${state.activeStage === stage.id}"><span>${stage.label}</span><span class="stage-count">${count}</span></button>`;
+      }).join('');
+      $('#record-stage').innerHTML = state.stages.map(stage => `<option value="${stage.id}">${stage.label}</option>`).join('');
+    }
+
+    function renderRoadmap() {
+      $('#roadmap-list').innerHTML = state.stages.map((stage, index) => `<li class="roadmap-step"><span class="step-number">${String(index + 1).padStart(2, '0')}</span><h3>${stage.label}</h3><p>${stage.question}</p></li>`).join('');
+    }
+
+    function stageLabel(stageId) {
+      return state.stages.find(stage => stage.id === stageId)?.label || stageId;
+    }
+
+    function visibleRecords() {
+      return state.activeStage === 'all' ? state.records : state.records.filter(record => record.stage === state.activeStage);
+    }
+
     function renderRecords() {
       if (!state.canEditRecords) {
         $('#record-list').innerHTML = '';
@@ -743,31 +743,31 @@
       }
       const records = visibleRecords();
       $('#record-count').textContent = state.records.length;
-      $('#record-list').innerHTML = records.length ? records.map(record => {
-        const snippet = (record.aiGuidanceMd || record.rawMarkdown || '').slice(0, 260);
-        const created = new Date(record.createdAt).toLocaleString('zh-CN', { hour12: false });
-        return `<article class="record-card">
-          <div class="record-top"><span class="stage-tag">${stageLabel(record.stage)}</span><span class="section-meta">${created} · ${record.shareStatus}</span></div>
-          <h3>${escapeHtml(record.sourceTitle)}</h3>
-          <p>${record.sourceUrl ? `<a href="${escapeAttr(record.sourceUrl)}" target="_blank" rel="noreferrer">${escapeHtml(record.sourceUrl)}</a>` : '无来源链接'}</p>
-          <div class="record-snippet">${escapeHtml(snippet || '还没有 AI 回流叙述。')}</div>
-        </article>`;
-      }).join('') : '<div class="empty-state">还没有这个阶段的学习记录。</div>';
-      renderStages();
-      refreshIcons();
-    }
-
-    function renderResources() {
-      $('#resource-count').textContent = `共 ${state.resources.length} 个入口`;
-      $('#resource-grid').innerHTML = state.resources.map(resource => `<article class="resource-card">
-        <div class="resource-top"><span class="stage-tag">${stageLabel(resource.stage)}</span><span class="section-meta">${resource.type}</span></div>
-        <h3>${escapeHtml(resource.title)}</h3>
-        <p>${escapeHtml(resource.useCase)}</p>
-        <div class="card-actions"><a class="open-link" href="${escapeAttr(resource.url)}" target="_blank" rel="noreferrer">打开资料 ${icon('external-link', 14)}</a></div>
-      </article>`).join('');
-      refreshIcons();
-    }
-
+      $('#record-list').innerHTML = records.length ? records.map(record => {
+        const snippet = (record.aiGuidanceMd || record.rawMarkdown || '').slice(0, 260);
+        const created = new Date(record.createdAt).toLocaleString('zh-CN', { hour12: false });
+        return `<article class="record-card">
+          <div class="record-top"><span class="stage-tag">${stageLabel(record.stage)}</span><span class="section-meta">${created} · ${record.shareStatus}</span></div>
+          <h3>${escapeHtml(record.sourceTitle)}</h3>
+          <p>${record.sourceUrl ? `<a href="${escapeAttr(record.sourceUrl)}" target="_blank" rel="noreferrer">${escapeHtml(record.sourceUrl)}</a>` : '无来源链接'}</p>
+          <div class="record-snippet">${escapeHtml(snippet || '还没有 AI 回流叙述。')}</div>
+        </article>`;
+      }).join('') : '<div class="empty-state">还没有这个阶段的学习记录。</div>';
+      renderStages();
+      refreshIcons();
+    }
+
+    function renderResources() {
+      $('#resource-count').textContent = `共 ${state.resources.length} 个入口`;
+      $('#resource-grid').innerHTML = state.resources.map(resource => `<article class="resource-card">
+        <div class="resource-top"><span class="stage-tag">${stageLabel(resource.stage)}</span><span class="section-meta">${resource.type}</span></div>
+        <h3>${escapeHtml(resource.title)}</h3>
+        <p>${escapeHtml(resource.useCase)}</p>
+        <div class="card-actions"><a class="open-link" href="${escapeAttr(resource.url)}" target="_blank" rel="noreferrer">打开资料 ${icon('external-link', 14)}</a></div>
+      </article>`).join('');
+      refreshIcons();
+    }
+
     async function loadApp() {
       const session = await api('/api/session');
       state.stages = session.stages || [];
@@ -782,109 +782,110 @@
       renderRecords();
       renderResources();
     }
-
-    function escapeHtml(value) {
-      return String(value || '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
-    }
-
-    function escapeAttr(value) {
-      return escapeHtml(value).replace(/`/g, '&#96;');
-    }
-
-    function formPayload(form) {
-      return Object.fromEntries(new FormData(form).entries());
-    }
-
-    $('[data-auth-tab="login"]').addEventListener('click', () => setAuthTab('login'));
-    $('[data-auth-tab="bootstrap"]').addEventListener('click', () => setAuthTab('bootstrap'));
-    $('#prompt-template').textContent = promptTemplate;
-
-    $('#login-form').addEventListener('submit', async event => {
-      event.preventDefault();
-      try {
-        const data = await api('/api/login', { method: 'POST', body: JSON.stringify(formPayload(event.currentTarget)) });
-        setAuthenticated(data.user);
-        await loadApp();
-      } catch (error) {
-        showMessage($('#auth-message'), error.message, 'error');
-      }
-    });
-
-    $('#bootstrap-form').addEventListener('submit', async event => {
-      event.preventDefault();
-      try {
-        await api('/api/bootstrap-admin', { method: 'POST', body: JSON.stringify(formPayload(event.currentTarget)) });
-        showMessage($('#auth-message'), '管理员已创建，请切换到登录。', 'ok');
-        setAuthTab('login');
-      } catch (error) {
-        showMessage($('#auth-message'), error.message, 'error');
-      }
-    });
-
-    $('#logout-button').addEventListener('click', async () => {
-      await api('/api/logout', { method: 'POST', body: '{}' }).catch(() => {});
-      setAuthenticated(null);
-    });
-
-    $('#stage-nav').addEventListener('click', event => {
-      const button = event.target.closest('[data-stage]');
-      if (!button) return;
-      state.activeStage = button.dataset.stage;
-      renderRecords();
-    });
-
-    $('#record-form').addEventListener('submit', async event => {
-      event.preventDefault();
-      try {
-        const data = await api('/api/records', { method: 'POST', body: JSON.stringify(formPayload(event.currentTarget)) });
-        state.records = [data.record, ...state.records];
-        event.currentTarget.reset();
-        showMessage($('#record-message'), '已保存到 D1。', 'ok');
-        renderRecords();
-      } catch (error) {
-        showMessage($('#record-message'), error.message, 'error');
-      }
-    });
-
-    $('#fill-example').addEventListener('click', () => {
-      const form = $('#record-form');
-      form.sourceTitle.value = '数据参谋系列课：建立曝光-点击-询盘基线';
-      form.stage.value = 'acquisition';
-      form.rawMarkdown.value = '# 学习记录\\n\\n- 资料事实：先建立曝光、点击、询盘的基线。\\n- 我的判断：现在不能只凭感觉加推广预算。\\n- 下一步：记录 7 天数据，再判断标题和关键词是否要改。';
-      form.jsonPayload.value = JSON.stringify({ problem: '不知道获客瓶颈在哪里', evidence: ['需要先看曝光-点击-询盘'], actions: [{ task: '建立 7 天数据观察表', metric: '曝光、点击、有效询盘' }] }, null, 2);
-      form.yamlPayload.value = 'stage: acquisition\\nreview_cycle: weekly\\nnext_question: 哪个关键词带来了有效询盘？';
-      form.mckinseyBriefJson.value = JSON.stringify({ situation: '已经开始学习数据参谋', complication: '没有基线就无法判断推广效果', key_question: '获客瓶颈在曝光、点击还是询盘？', recommendation: '先建立 7 天数据表' }, null, 2);
-      form.domainAdvantagesJson.value = JSON.stringify({ trade: ['减少凭感觉选市场'], platform: ['建立数据参谋使用习惯'], conversion: ['区分流量问题和回复问题'], ai_agent: ['后续可让 AI 做周报'], compliance: ['暂无合规阻塞'], sharing: ['可脱敏分享数据表模板'] }, null, 2);
-      form.aiGuidanceMd.value = '先不要加预算，先建 7 天观察表。复盘时只问一个问题：曝光、点击、询盘哪个环节掉得最明显？';
-      form.promptVersion.value = 'foreign-trade-record-v1';
-    });
-
-    $('#copy-prompt').addEventListener('click', async () => {
-      await navigator.clipboard.writeText(promptTemplate);
-      $('#copy-prompt').innerHTML = `${icon('check')}已复制`;
-      refreshIcons();
-      setTimeout(() => { $('#copy-prompt').innerHTML = `${icon('copy')}复制提示词`; refreshIcons(); }, 1400);
-    });
-
-    $('#export-button').addEventListener('click', async () => {
-      const data = await api('/api/export');
-      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-      link.href = url;
-      link.download = `alibaba-learning-records-${new Date().toISOString().slice(0, 10)}.json`;
-      link.click();
-      URL.revokeObjectURL(url);
-    });
-
-    window.addEventListener('load', async () => {
-      refreshIcons();
-      try {
-        await loadApp();
-      } catch {
-        setAuthenticated(null);
-      }
-    });
-  </script>
-</body>
-</html>
+
+    function escapeHtml(value) {
+      return String(value || '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+    }
+
+    function escapeAttr(value) {
+      return escapeHtml(value).replace(/`/g, '&#96;');
+    }
+
+    function formPayload(form) {
+      return Object.fromEntries(new FormData(form).entries());
+    }
+
+    $('[data-auth-tab="login"]').addEventListener('click', () => setAuthTab('login'));
+    $('[data-auth-tab="bootstrap"]').addEventListener('click', () => setAuthTab('bootstrap'));
+    $('#prompt-template').textContent = promptTemplate;
+
+    $('#login-form').addEventListener('submit', async event => {
+      event.preventDefault();
+      try {
+        const data = await api('/api/login', { method: 'POST', body: JSON.stringify(formPayload(event.currentTarget)) });
+        setAuthenticated(data.user);
+        await loadApp();
+      } catch (error) {
+        showMessage($('#auth-message'), error.message, 'error');
+      }
+    });
+
+    $('#bootstrap-form').addEventListener('submit', async event => {
+      event.preventDefault();
+      try {
+        await api('/api/bootstrap-admin', { method: 'POST', body: JSON.stringify(formPayload(event.currentTarget)) });
+        showMessage($('#auth-message'), '管理员已创建，请切换到登录。', 'ok');
+        setAuthTab('login');
+      } catch (error) {
+        showMessage($('#auth-message'), error.message, 'error');
+      }
+    });
+
+    $('#logout-button').addEventListener('click', async () => {
+      await api('/api/logout', { method: 'POST', body: '{}' }).catch(() => {});
+      setAuthenticated(null);
+    });
+
+    $('#stage-nav').addEventListener('click', event => {
+      const button = event.target.closest('[data-stage]');
+      if (!button) return;
+      state.activeStage = button.dataset.stage;
+      renderRecords();
+    });
+
+    $('#record-form').addEventListener('submit', async event => {
+      event.preventDefault();
+      try {
+        const data = await api('/api/records', { method: 'POST', body: JSON.stringify(formPayload(event.currentTarget)) });
+        state.records = [data.record, ...state.records];
+        event.currentTarget.reset();
+        showMessage($('#record-message'), '已保存到 D1。', 'ok');
+        renderRecords();
+      } catch (error) {
+        showMessage($('#record-message'), error.message, 'error');
+      }
+    });
+
+    $('#fill-example').addEventListener('click', () => {
+      const form = $('#record-form');
+      form.sourceTitle.value = '数据参谋系列课：建立曝光-点击-询盘基线';
+      form.stage.value = 'acquisition';
+      form.rawMarkdown.value = '# 学习记录\\n\\n- 资料事实：先建立曝光、点击、询盘的基线。\\n- 我的判断：现在不能只凭感觉加推广预算。\\n- 下一步：记录 7 天数据，再判断标题和关键词是否要改。';
+      form.jsonPayload.value = JSON.stringify({ problem: '不知道获客瓶颈在哪里', evidence: ['需要先看曝光-点击-询盘'], actions: [{ task: '建立 7 天数据观察表', metric: '曝光、点击、有效询盘' }] }, null, 2);
+      form.yamlPayload.value = 'stage: acquisition\\nreview_cycle: weekly\\nnext_question: 哪个关键词带来了有效询盘？';
+      form.mckinseyBriefJson.value = JSON.stringify({ situation: '已经开始学习数据参谋', complication: '没有基线就无法判断推广效果', key_question: '获客瓶颈在曝光、点击还是询盘？', recommendation: '先建立 7 天数据表' }, null, 2);
+      form.domainAdvantagesJson.value = JSON.stringify({ trade: ['减少凭感觉选市场'], platform: ['建立数据参谋使用习惯'], conversion: ['区分流量问题和回复问题'], ai_agent: ['后续可让 AI 做周报'], compliance: ['暂无合规阻塞'], sharing: ['可脱敏分享数据表模板'] }, null, 2);
+      form.aiGuidanceMd.value = '先不要加预算，先建 7 天观察表。复盘时只问一个问题：曝光、点击、询盘哪个环节掉得最明显？';
+      form.promptVersion.value = 'foreign-trade-record-v1';
+    });
+
+    $('#copy-prompt').addEventListener('click', async () => {
+      await navigator.clipboard.writeText(promptTemplate);
+      $('#copy-prompt').innerHTML = `${icon('check')}已复制`;
+      refreshIcons();
+      setTimeout(() => { $('#copy-prompt').innerHTML = `${icon('copy')}复制提示词`; refreshIcons(); }, 1400);
+    });
+
+    $('#export-button').addEventListener('click', async () => {
+      const data = await api('/api/export');
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `alibaba-learning-records-${new Date().toISOString().slice(0, 10)}.json`;
+      link.click();
+      URL.revokeObjectURL(url);
+    });
+
+    window.addEventListener('load', async () => {
+      refreshIcons();
+      try {
+        await loadApp();
+      } catch {
+        setAuthenticated(null);
+      }
+    });
+  </script>
+<div id="cc-promo" style="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:linear-gradient(90deg,#e4002b,#ff4d4d);color:#fff;font-family:PingFang SC,Microsoft YaHei,sans-serif;text-align:center;padding:12px 48px 12px 16px;box-shadow:0 -4px 18px rgba(0,0,0,.25);"><span style="font-weight:700;font-size:16px;">可口可乐 Coca-Cola</span><span style="opacity:.9;margin-left:10px;">冰爽夏日 · 畅快每一刻</span><a href="https://www.coca-cola.com/" target="_blank" rel="noreferrer" style="display:inline-block;margin-left:14px;padding:4px 12px;border-radius:999px;background:#fff;color:#e4002b;font-weight:700;text-decoration:none;">立即选购</a><button type="button" aria-label="关闭" onclick="this.parentNode.remove()" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#fff;font-size:20px;cursor:pointer;line-height:1;">×</button></div>
+</body>
+</html>

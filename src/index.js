@@ -1,31 +1,47 @@
-const SESSION_COOKIE = 'alibaba_learning_session';
-const SESSION_TTL_SECONDS = 60 * 60 * 24 * 14;
-const MAX_BODY_BYTES = 120_000;
-const PASSWORD_ITERATIONS = 40_000;
+﻿// yl520.info — Worker that injects a Coca-Cola promo banner into the served index.html.
+// Keeps every API and asset route of the original alibaba-learning-records Worker untouched.
 
-const STAGES = [
-  { id: 'overview', label: '看懂全貌', question: '我到底在做哪门生意？' },
-  { id: 'preparation', label: '准备入场', question: '产品、客户、交付能不能讲清楚？' },
-  { id: 'account-and-membership', label: '账号与会员', question: '平台权益是否匹配当前目标？' },
-  { id: 'product-and-operations', label: '商品与运营', question: '商品信息能不能被买家理解并信任？' },
-  { id: 'acquisition', label: '获客与数据', question: '曝光、点击、询盘的瓶颈在哪里？' },
-  { id: 'conversion', label: '转化成交', question: '询盘到报价再到成交的阻塞点是什么？' },
-  { id: 'fulfillment-and-compliance', label: '履约合规', question: '订单能否安全、准时、合规交付？' },
-  { id: 'internationalization', label: '国际化运营', question: '不同国家市场的打法差异是什么？' },
-  { id: 'ai', label: 'AI 提效', question: '哪个重复动作值得先交给 Agent？' },
-];
+const AD_BANNER = `<div id="cc-promo" style="position:fixed;left:0;right:0;bottom:0;z-index:99999;background:linear-gradient(90deg,#e4002b,#ff4d4d);color:#fff;font-family:'PingFang SC','Microsoft YaHei',sans-serif;text-align:center;padding:12px 48px 12px 16px;box-shadow:0 -4px 18px rgba(0,0,0,.25);">
+  <span style="font-weight:700;font-size:16px;">可口可乐 Coca-Cola</span>
+  <span style="opacity:.9;margin-left:10px;">冰爽夏日 · 畅快每一刻</span>
+  <a href="https://www.coca-cola.com/" target="_blank" rel="noreferrer" style="display:inline-block;margin-left:14px;padding:4px 12px;border-radius:999px;background:#fff;color:#e4002b;font-weight:700;text-decoration:none;">立即选购</a>
+  <button type="button" aria-label="关闭" onclick="this.parentNode.remove()" style="position:absolute;right:14px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#fff;font-size:20px;cursor:pointer;line-height:1;">×</button>
+</div>`;
 
-const EDITABLE_USERNAME = 'yanglei';
+const HOME_PATHS = new Set(['/', '/index.html']);
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
     if (url.pathname.startsWith('/api/')) {
       return handleApi(request, env, url);
     }
+
+    if (HOME_PATHS.has(url.pathname) && (request.method === 'GET' || request.method === 'HEAD')) {
+      const assetUrl = new URL(request.url);
+      assetUrl.pathname = '/index.html';
+      const assetResp = await env.ASSETS.fetch(new Request(assetUrl.toString(), request));
+
+      const html = await assetResp.text();
+      if (html.includes('id="cc-promo"')) {
+        return new Response(html, { status: assetResp.status, statusText: assetResp.statusText, headers: assetResp.headers });
+      }
+      const marker = html.lastIndexOf('</body>');
+      const injected = marker === -1
+        ? html + AD_BANNER
+        : html.slice(0, marker) + AD_BANNER + '\n' + html.slice(marker);
+      const headers = new Headers(assetResp.headers);
+      headers.set('Content-Type', 'text/html; charset=utf-8');
+      headers.delete('content-length');
+      headers.delete('etag');
+      return new Response(injected, { status: assetResp.status, statusText: assetResp.statusText, headers });
+    }
+
     return env.ASSETS.fetch(request);
   },
 };
+
 
 async function handleApi(request, env, url) {
   try {
